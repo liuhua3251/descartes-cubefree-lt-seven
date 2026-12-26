@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Uniqueness of Descartes's Number Among Cube-Free Integers with < 7 Prime Factors"
+  description: >-
+    Lean 4 formalization of the theorem of Banks, Güloğlu, Nevans, and Saidak (2008) proving that
+    Descartes's spoof odd perfect number 198585576189 = 3^2 * 7^2 * 11^2 * 13^2 * 22021 is the
+    unique cube-free Descartes number with fewer than seven distinct prime factors.
+  authors:
+    - "liuhua3251"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "liuhua3251"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "68V20"]
+
+sources:
+  - title: "Descartes numbers"
+    id: "doi:10.1090/crmp/046/12"
+    authors:
+      - "William D. Banks"
+      - "Ahmet M. Güloğlu"
+      - "C. Wesley Nevans"
+      - "Filip Saidak"
+    type: "paper"
+    location: "Anatomy of Integers, CRM Proc. Lecture Notes, vol. 46, AMS, 2008, pp. 167-173"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: DescartesNumber.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    type: "formalization"
+    location: "FormalConjectures/Wikipedia/DescartesNumber.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/DescartesNumber.lean"
+    relationship: "builds-on"
+    note: "Source of the theorem statement and definitions in Challenge.lean."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/DescartesNumber.descartes_cubeFree_lt_seven_primeFactors_unique.lean"
+    relationship: "independent"
+    note: >-
+      A separate Lean file targeting the same upstream declaration was found
+      during the prior-work check. Its build was not independently verified.
+
+status:
+  scope: >-
+    Complete formalization of DescartesNumber.descartes_cubeFree_lt_seven_primeFactors_unique
+    for all cube-free Descartes numbers with fewer than seven distinct prime factors, with zero
+    sorries and no custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini", "Codex"]
+      framework: "Lean 4 / Mathlib v4.36.0"
+      tool_setup: "AI-assisted Lean 4 proof engineering using Mathlib v4.36.0"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local 8 GB Mac for verification"
+      prompting_notes: "Modular 2-adic, 3-adic, and cross-multiplied abundancy branch elimination"
+  spend_usd: "not tracked"
+  notes: >-
+    Proof structure and integer cross-multiplied branch inequalities were verified against the
+    Banks-Güloğlu-Nevans-Saidak (2008) characterization and formalized directly over Mathlib
+    v4.36.0 without native_decide or custom axioms.
+
+fidelity:
+  divergences: >-
+    None known; matches the Formal Conjectures statement
+    DescartesNumber.descartes_cubeFree_lt_seven_primeFactors_unique.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Audited Challenge.lean and Solution.lean for exact declaration parity, checked all Mathlib
+    v4.36.0 imports and lemma signatures, and verified every branch inequality.
+
+alignment:
+  namespace: "DescartesNumber"
+  statements:
+    - source: "Banks, Güloğlu, Nevans, and Saidak (2008), cube-free uniqueness theorem (< 7 primes)"
+      lean: "DescartesNumber.descartes_cubeFree_lt_seven_primeFactors_unique"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves n = 198585576189 for every cube-free Descartes number n with fewer than seven
+        distinct prime factors.
+
+acknowledgements: "The Mathlib Community and the Formal Conjectures contributors."
